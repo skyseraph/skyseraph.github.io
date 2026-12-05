@@ -56,8 +56,8 @@
   <ul class="post-list" style="padding: 24px 0;">
     {{ range $paginator.Pages }}
     <li class="post-item" style="flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0;">
-      <div style="display:flex; justify-content:space-between; width:100%; align-items:baseline; gap:12px;">
-        <div style="display:flex; align-items:baseline; gap:8px;">
+      <div class="post-item-line">
+        <div class="post-item-head">
           {{ if .Params.pin }}<span class="pin-badge">置顶</span>{{ end }}
           <a href="{{ .RelPermalink }}" class="post-item-title">{{ .Title }}</a>
         </div>

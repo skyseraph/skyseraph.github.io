@@ -266,9 +266,13 @@ img { max-width: 100%; height: auto; }
   color: var(--text);
   font-weight: 500;
   flex: 1;
-  white-space: nowrap;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   transition: color 0.15s;
 }
 .post-item-title::before { content: '> '; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.8rem; }
@@ -279,6 +283,23 @@ img { max-width: 100%; height: auto; }
   font-family: var(--font-mono);
   color: var(--text-dim);
   flex-shrink: 0;
+}
+
+/* 标题行容器：min-width:0 打通 flex 收缩链，长标题才不会被内容撑破 */
+.post-item-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  gap: 12px;
+  min-width: 0;
+}
+
+.post-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
 
 /* ============================================

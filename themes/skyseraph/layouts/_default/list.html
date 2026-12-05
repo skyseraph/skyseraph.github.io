@@ -18,7 +18,7 @@
     {{ end }}
     {{ range ($.Scratch.Get "sorted") }}
     <li class="post-item">
-      <div style="display:flex; align-items:baseline; gap:8px;">
+      <div class="post-item-head">
         {{ if .Params.pin }}<span class="pin-badge">置顶</span>{{ end }}
         <a href="{{ .RelPermalink }}" class="post-item-title">{{ .Title }}</a>
       </div>
