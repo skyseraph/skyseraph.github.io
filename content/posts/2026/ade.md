@@ -1,5 +1,5 @@
 ---
-title: "当 IDE 降格为 agent 的 I/O 视图：ADE（Agentic Development Environment）2026 全景拆解——agent 发起 40% 的 PR、编排层 16 个月死一茬、同模型成本差 5.4 倍"
+title: "当 IDE 降格为 agent 的 I/O 视图：ADE 2026 全景拆解——agent 发起 40% 的 PR、编排层 16 个月死一茬、同模型成本差 5.4 倍"
 date: 2026-12-04T21:30:00+08:00
 categories: ["技术"]
 tags: ["LLM", "Agentic", "ADE", "AI Coding", "IDE", "Agent"]
