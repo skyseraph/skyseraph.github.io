@@ -17,7 +17,7 @@ description: "让 AI 上班，让人回家吃饭"
 
 ---
 
-![lsl](/images/projects/2026/lsl.png)
+![lsl](https://raw.githubusercontent.com/skyseraph/skyseraph.github.io/51219603a5b8f6d72f32605f1e3b5bb598a6c598/static/images/projects/2026/lsl.svg)
 
 ## 一、说明
 
