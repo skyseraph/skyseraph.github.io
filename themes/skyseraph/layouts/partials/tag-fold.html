@@ -1,0 +1,57 @@
+{{/* 标签条折叠初始化：默认仅显示 2 行，超出显示展开按钮。
+     依赖模板提供 .tag-fold 包裹层（内含 .tag-links / .ainewstags / .tag-cloud
+     之一）与 .tag-fold-toggle 按钮；高度按第 3 行实际位置精调，无需依赖 CSS 魔数。 */}}
+<script>
+(function () {
+  var folds = document.querySelectorAll('.tag-fold');
+  if (!folds.length) return;
+
+  function setup(fold) {
+    var bar = fold.querySelector('.tag-links, .ainewstags, .tag-cloud');
+    var tgl = fold.querySelector('.tag-fold-toggle');
+    if (!bar || !tgl) return null;
+    var foldH = 0;
+
+    function measure() {
+      var rows = [];
+      for (var i = 0; i < bar.children.length; i++) {
+        var t = bar.children[i].offsetTop;
+        if (rows.indexOf(t) === -1) rows.push(t);
+      }
+      rows.sort(function (a, b) { return a - b; });
+      if (rows.length <= 2) {
+        fold.classList.remove('overflows');
+        bar.style.maxHeight = '';
+        return;
+      }
+      foldH = rows[2];
+      fold.classList.add('overflows');
+      if (!fold.classList.contains('expanded')) bar.style.maxHeight = foldH + 'px';
+    }
+
+    tgl.addEventListener('click', function () {
+      var expanded = fold.classList.toggle('expanded');
+      bar.style.maxHeight = expanded ? (bar.scrollHeight + 10) + 'px' : (foldH ? foldH + 'px' : '');
+      tgl.textContent = expanded ? '收起 ▴' : '展开标签 ▾';
+    });
+
+    measure();
+    return measure;
+  }
+
+  var measures = [];
+  folds.forEach(function (fold) {
+    var m = setup(fold);
+    if (m) measures.push(m);
+  });
+
+  var timer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { measures.forEach(function (m) { m(); }); }, 150);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measures.forEach(function (m) { m(); }); });
+  }
+})();
+</script>

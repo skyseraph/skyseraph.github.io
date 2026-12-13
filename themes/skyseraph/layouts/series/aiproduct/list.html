@@ -155,18 +155,7 @@
   });
 
   if (state.event !== 'all' || state.tag !== 'all') { syncBtns(); apply(); }
-
-  // 标签条折叠：超出 2 行才显示展开按钮
-  var fold = document.getElementById('tagFold');
-  if (fold) {
-    var bar = fold.querySelector('.ainewstags');
-    if (bar && bar.scrollHeight > bar.clientHeight + 4) fold.classList.add('overflows');
-    var tgl = fold.querySelector('.tag-fold-toggle');
-    if (tgl) tgl.addEventListener('click', function () {
-      fold.classList.toggle('expanded');
-      tgl.textContent = fold.classList.contains('expanded') ? '收起 ▴' : '展开标签 ▾';
-    });
-  }
 })();
 </script>
+{{ partial "tag-fold.html" . }}
 {{ end }}

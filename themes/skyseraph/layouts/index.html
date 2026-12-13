@@ -214,15 +214,19 @@
         <span class="lang-en">all tags →</span>
       </a>
     </div>
-    <div class="tag-cloud" style="padding: 0;">
-      {{ range $tags.ByCount }}
-      <a href="{{ .Page.RelPermalink }}" class="tag-cloud-item">
-        #{{ .Page.Title }}<span style="color:var(--text-dim);margin-left:4px;">{{ .Count }}</span>
-      </a>
-      {{ end }}
+    <div class="tag-fold" id="tagFold">
+      <div class="tag-cloud" style="padding: 0;">
+        {{ range $tags.ByCount }}
+        <a href="{{ .Page.RelPermalink }}" class="tag-cloud-item">
+          #{{ .Page.Title }}<span style="color:var(--text-dim);margin-left:4px;">{{ .Count }}</span>
+        </a>
+        {{ end }}
+      </div>
+      <button type="button" class="tag-fold-toggle">展开标签 ▾</button>
     </div>
   </section>
   {{ end }}
 
 </div>
+{{ partial "tag-fold.html" . }}
 {{ end }}
