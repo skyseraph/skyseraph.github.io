@@ -13,12 +13,17 @@
     var foldH = 0;
 
     function measure() {
-      var rows = [];
+      var tops = [];
       for (var i = 0; i < bar.children.length; i++) {
-        var t = bar.children[i].offsetTop;
-        if (rows.indexOf(t) === -1) rows.push(t);
+        tops.push(bar.children[i].offsetTop);
       }
-      rows.sort(function (a, b) { return a - b; });
+      tops.sort(function (a, b) { return a - b; });
+      /* 同一行的元素（如 "tag:" 文字与按钮）高度不同，offsetTop 可差 1~2px，
+         精确去重会把一行拆成两行、折叠线错落到第二行顶部。按 <=4px 容差归并。 */
+      var rows = [];
+      for (i = 0; i < tops.length; i++) {
+        if (!rows.length || tops[i] - rows[rows.length - 1] > 4) rows.push(tops[i]);
+      }
       if (rows.length <= 2) {
         fold.classList.remove('overflows');
         bar.style.maxHeight = '';

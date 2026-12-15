@@ -1603,7 +1603,8 @@ html {
    partials/tag-fold.html 会按第 3 行实际位置精调 max-height，60px 仅为无 JS 回退） */
 .tag-fold { position: relative; }
 .tag-fold .ainewstags, .tag-fold .tag-links, .tag-fold .tag-cloud {
-  max-height: 60px;            /* 约 2 行按钮（26px×2 + gap） */
+  position: relative;          /* 渐隐 ::after 相对标签条定位，而非外层包裹层 */
+  max-height: 78px;            /* 约 2 行按钮（body line-height 1.8 下单行约 29~33px + gap） */
   overflow: hidden;
   transition: max-height .25s ease;
 }
