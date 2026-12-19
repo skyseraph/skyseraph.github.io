@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081a30"/>
+      <stop offset="100%" stop-color="#050f1e"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd48a"/>
+      <stop offset="100%" stop-color="#e8a53e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <text x="40" y="48" fill="#ffd48a" font-size="24" font-weight="bold" font-family="'Songti SC',serif">打模 · 四厂商航线一览</text>
+  <text x="40" y="72" fill="#a8c6d8" font-size="13">14 条航线 · 绿点=在航 · 橙点=预警（规则多变或待核实）· 全部标注「已核实带来源 / 待核实」</text>
+
+  <!-- OpenAI 行 -->
+  <g>
+    <rect x="40" y="96" width="880" height="104" rx="12" fill="#0d2a44" stroke="#6fc4a0" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="64" y="126" fill="#6fc4a0" font-size="15" font-weight="bold">OpenAI · ChatGPT</text>
+    <text x="64" y="146" fill="#6e8ea1" font-size="11.5">3 条航线</text>
+    <g font-size="12.5" fill="#e9f2f7">
+      <rect x="200" y="108" width="212" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="216" cy="123" r="4" fill="#8fd6b4"/>
+      <text x="228" y="127">官网直订 Plus $20 / Pro 分层</text>
+      <rect x="424" y="108" width="150" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="440" cy="123" r="4" fill="#8fd6b4"/>
+      <text x="452" y="127">App Store 内购</text>
+      <rect x="586" y="108" width="170" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="602" cy="123" r="4" fill="#f0965a"/>
+      <text x="614" y="127">Play 内购 · 区域定价</text>
+      <text x="856" y="146" fill="#6e8ea1" font-size="11">黑五无折扣（已核实）</text>
+      <text x="200" y="170" fill="#6e8ea1" font-size="11">Pro 2026 起分层 $100 / $200 / $500 · Go 入门档待核实</text>
+    </g>
+  </g>
+
+  <!-- Google 行 -->
+  <g>
+    <rect x="40" y="214" width="880" height="126" rx="12" fill="#0d2a44" stroke="#7aa5d8" stroke-opacity="0.5" stroke-width="1.4"/>
+    <text x="64" y="244" fill="#7aa5d8" font-size="15" font-weight="bold">Google · AI 订阅</text>
+    <text x="64" y="264" fill="#6e8ea1" font-size="11.5">5 条航线</text>
+    <g font-size="12.5" fill="#e9f2f7">
+      <rect x="200" y="226" width="170" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="216" cy="241" r="4" fill="#f0965a"/>
+      <text x="228" y="245">官网直订 AI Pro $19.99</text>
+      <rect x="382" y="226" width="230" height="30" rx="8" fill="#173a2c" stroke="#8fd6b4" stroke-opacity="0.5"/>
+      <circle cx="398" cy="241" r="4" fill="#f0965a"/>
+      <text x="410" y="245">★ 黑五抢订（2026 年付最高 5 折）</text>
+      <rect x="624" y="226" width="130" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="640" cy="241" r="4" fill="#f0965a"/>
+      <text x="652" y="245">Play 订阅管理</text>
+      <rect x="200" y="264" width="170" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="216" cy="279" r="4" fill="#f0965a"/>
+      <text x="228" y="283">捆绑与家庭共享</text>
+      <rect x="382" y="264" width="130" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="398" cy="279" r="4" fill="#f0965a"/>
+      <text x="410" y="283">学生教育优惠</text>
+      <text x="540" y="283" fill="#6e8ea1" font-size="11">Ultra 起价 $99.99 · 已核实（官方页）</text>
+    </g>
+  </g>
+
+  <!-- Anthropic 行 -->
+  <g>
+    <rect x="40" y="354" width="880" height="104" rx="12" fill="#0d2a44" stroke="#e0966a" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="64" y="384" fill="#e0966a" font-size="15" font-weight="bold">Anthropic · Claude</text>
+    <text x="64" y="404" fill="#6e8ea1" font-size="11.5">2 条航线</text>
+    <g font-size="12.5" fill="#e9f2f7">
+      <rect x="200" y="366" width="280" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="216" cy="381" r="4" fill="#8fd6b4"/>
+      <text x="228" y="385">官网直订 Pro $20 · Max $100 / $200</text>
+      <rect x="492" y="366" width="240" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="508" cy="381" r="4" fill="#f0965a"/>
+      <text x="520" y="385">移动端内购（开放情况待核实）</text>
+      <text x="200" y="434" fill="#6e8ea1" font-size="11">Max 仅月付 · 2026 黑五无折扣（已核实）</text>
+    </g>
+  </g>
+
+  <!-- 国内行 -->
+  <g>
+    <rect x="40" y="472" width="880" height="104" rx="12" fill="#0d2a44" stroke="#d98a8a" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="64" y="502" fill="#d98a8a" font-size="15" font-weight="bold">国内头部 · 豆包 / 通义 / Kimi / GLM</text>
+    <text x="64" y="522" fill="#6e8ea1" font-size="11.5">4 条航线 · DeepSeek 暂无 C 端会员制（如实标注）</text>
+    <g font-size="12.5" fill="#e9f2f7">
+      <rect x="340" y="484" width="170" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="356" cy="499" r="4" fill="#8fd6b4"/>
+      <text x="368" y="503">豆包会员 68 元起</text>
+      <rect x="522" y="484" width="190" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="538" cy="499" r="4" fill="#8fd6b4"/>
+      <text x="550" y="503">通义会员 19 / 49 / 128 元</text>
+      <rect x="200" y="522" width="150" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="216" cy="537" r="4" fill="#f0965a"/>
+      <text x="228" y="541">Kimi 约 99 元/月</text>
+      <rect x="362" y="522" width="220" height="30" rx="8" fill="#0a1a2c"/>
+      <circle cx="378" cy="537" r="4" fill="#8fd6b4"/>
+      <text x="390" y="541">GLM Coding Plan 118 元起</text>
+    </g>
+  </g>
+
+  <!-- 底部图例 -->
+  <g font-size="12" fill="#6e8ea1">
+    <circle cx="60" cy="586" r="4" fill="#8fd6b4"/>
+    <text x="70" y="590">在航（正常开放 / 有可靠来源）</text>
+    <circle cx="300" cy="586" r="4" fill="#f0965a"/>
+    <text x="310" y="590">预警（规则多变 / 待核实 / 被墙需科学上网）</text>
+    <text x="700" y="590" fill="#ffd48a">核实基线：2026-12-17</text>
+  </g>
+</svg>
