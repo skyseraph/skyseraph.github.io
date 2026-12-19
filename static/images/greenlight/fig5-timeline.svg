@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:var(--font-mono,monospace);" aria-label="时间线:2016 年组建自动推理团队,Zelkova 支撑 IAM 与 S3,solver 调用量五年从日千次到十亿次,Bedrock AR checks GA,Dogwood 开源,Greenlight 预览">
+  <text x="380" y="26" text-anchor="middle" fill="#d3dae4" font-size="13">十年内功:自动推理在 AWS 内部的路线</text>
+  <line x1="40" y1="95" x2="720" y2="95" stroke="#4a5568" stroke-width="1.5"/>
+  <circle cx="70" cy="95" r="4" fill="#8b97a8"/>
+  <text x="70" y="70" text-anchor="middle" fill="#8b97a8" font-size="10">~2016</text>
+  <text x="70" y="54" text-anchor="middle" fill="#a8b3c5" font-size="10.5">Byron Cook 建自动推理团队</text>
+  <circle cx="210" cy="95" r="4" fill="#8b97a8"/>
+  <text x="210" y="112" text-anchor="middle" fill="#8b97a8" font-size="10">Zelkova 引擎</text>
+  <text x="210" y="127" text-anchor="middle" fill="#a8b3c5" font-size="10.5">IAM Access Analyzer</text>
+  <text x="210" y="141" text-anchor="middle" fill="#a8b3c5" font-size="10.5">S3 Block Public Access</text>
+  <circle cx="360" cy="95" r="4" fill="#8b97a8"/>
+  <text x="360" y="70" text-anchor="middle" fill="#8b97a8" font-size="10">~2020</text>
+  <text x="360" y="54" text-anchor="middle" fill="#a8b3c5" font-size="10.5">solver 调用 1,000 → 10 亿次/天</text>
+  <circle cx="500" cy="95" r="4" fill="#8b97a8"/>
+  <text x="500" y="112" text-anchor="middle" fill="#8b97a8" font-size="10">2025-08</text>
+  <text x="500" y="127" text-anchor="middle" fill="#a8b3c5" font-size="10.5">Automated Reasoning checks GA</text>
+  <text x="500" y="141" text-anchor="middle" fill="#6b7686" font-size="9.5">(Bedrock Guardrails,验证模型输出)</text>
+  <circle cx="610" cy="95" r="4" fill="#8b97a8"/>
+  <text x="610" y="70" text-anchor="middle" fill="#8b97a8" font-size="10">2026-08</text>
+  <text x="610" y="54" text-anchor="middle" fill="#a8b3c5" font-size="10.5">Dogwood 开源(Cedar + 时序)</text>
+  <circle cx="705" cy="95" r="5" fill="#2dd4a0"/>
+  <text x="688" y="112" text-anchor="middle" fill="#8b97a8" font-size="10">2026-12-01</text>
+  <text x="688" y="127" text-anchor="middle" fill="#7ee8c6" font-size="10.5">Greenlight 预览发布</text>
+</svg>

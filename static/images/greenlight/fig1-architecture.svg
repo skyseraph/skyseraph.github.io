@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:var(--font-mono,monospace);" aria-label="同心圆架构:中心概率内核,外环分起草、证明、审批、强制四段,工具调用穿过强制环,违规被拦">
+  <text x="380" y="26" text-anchor="middle" fill="#d3dae4" font-size="13">概率内核,确定性外壳:Greenlight 总体结构</text>
+  <path d="M 412.4 69.3 A 125 125 0 0 1 503.1 168.3" fill="none" stroke="rgba(77,159,255,0.28)" stroke-width="46"/>
+  <path d="M 504.5 205.9 A 125 125 0 0 1 422.8 312.5" fill="none" stroke="rgba(77,159,255,0.20)" stroke-width="46"/>
+  <path d="M 369.1 319.5 A 125 125 0 0 1 262.5 237.8" fill="none" stroke="rgba(255,138,76,0.42)" stroke-width="46"/>
+  <path d="M 255.5 184.1 A 125 125 0 0 1 317.5 86.8" fill="none" stroke="rgba(45,212,160,0.33)" stroke-width="46"/>
+  <circle cx="380" cy="195" r="58" fill="rgba(77,159,255,0.15)" stroke="#4d9fff" stroke-width="1.5"/>
+  <text x="380" y="192" text-anchor="middle" fill="#d3dae4" font-size="13">概率内核</text>
+  <text x="380" y="210" text-anchor="middle" fill="#8b97a8" font-size="10">LLM Agent(黑盒)</text>
+  <text x="472" y="100" text-anchor="middle" fill="#d3dae4" font-size="12">① 起草</text>
+  <text x="472" y="116" text-anchor="middle" fill="#8b97a8" font-size="9.5">LLM 起草策略</text>
+  <text x="479" y="262" text-anchor="middle" fill="#d3dae4" font-size="12">② 证明</text>
+  <text x="479" y="278" text-anchor="middle" fill="#8b97a8" font-size="9.5">solver 搜全序列</text>
+  <text x="304" y="284" text-anchor="middle" fill="#ffd9c2" font-size="12">③ 审批 ★</text>
+  <text x="304" y="300" text-anchor="middle" fill="#e8a583" font-size="9.5">人批准才生效</text>
+  <text x="281" y="110" text-anchor="middle" fill="#c9f5e6" font-size="12">④ 强制</text>
+  <text x="281" y="126" text-anchor="middle" fill="#8fbfaf" font-size="9.5">网关/沙箱执行</text>
+  <rect x="30" y="140" width="100" height="110" rx="6" fill="rgba(138,141,147,0.10)" stroke="#4a5568"/>
+  <text x="80" y="178" text-anchor="middle" fill="#a8b3c5" font-size="10.5">外部世界</text>
+  <text x="80" y="196" text-anchor="middle" fill="#6b7686" font-size="10">业务工具</text>
+  <text x="80" y="214" text-anchor="middle" fill="#6b7686" font-size="10">API/系统</text>
+  <rect x="630" y="140" width="100" height="110" rx="6" fill="rgba(138,141,147,0.10)" stroke="#4a5568"/>
+  <text x="680" y="178" text-anchor="middle" fill="#a8b3c5" font-size="10.5">外部世界</text>
+  <text x="680" y="196" text-anchor="middle" fill="#6b7686" font-size="10">业务产出</text>
+  <text x="680" y="214" text-anchor="middle" fill="#6b7686" font-size="10">与审计记录</text>
+  <defs>
+    <marker id="gl1g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2dd4a0"/></marker>
+    <marker id="gl1r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f16a6a"/></marker>
+    <marker id="gl1w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b97a8"/></marker>
+    <marker id="gl1rr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c96a6a"/></marker>
+  </defs>
+  <line x1="132" y1="180" x2="316" y2="180" stroke="#2dd4a0" stroke-width="1.6" marker-end="url(#gl1g)"/>
+  <text x="226" y="166" text-anchor="middle" fill="#2dd4a0" font-size="10">合规 → 放行</text>
+  <line x1="132" y1="235" x2="222" y2="235" stroke="#f16a6a" stroke-width="1.6" marker-end="url(#gl1r)"/>
+  <line x1="226" y1="229" x2="238" y2="241" stroke="#f16a6a" stroke-width="1.6"/>
+  <line x1="238" y1="229" x2="226" y2="241" stroke="#f16a6a" stroke-width="1.6"/>
+  <text x="180" y="256" text-anchor="middle" fill="#f16a6a" font-size="10">违规 → 拦截</text>
+  <path d="M 232 262 C 200 340, 310 372, 374 258" fill="none" stroke="#c96a6a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#gl1rr)"/>
+  <text x="200" y="368" text-anchor="middle" fill="#c96a6a" font-size="10">拦截原因回馈 LLM</text>
+  <line x1="442" y1="195" x2="626" y2="195" stroke="#8b97a8" stroke-width="1.3" marker-end="url(#gl1w)"/>
+  <text x="534" y="183" text-anchor="middle" fill="#8b97a8" font-size="10">受控产出</text>
+  <text x="380" y="398" text-anchor="middle" fill="#6b7686" font-size="10">策略集在 Agent 推理循环之外,不可查看、不可修改;Greenlight 服务离线时,强制点仍本地生效</text>
+</svg>

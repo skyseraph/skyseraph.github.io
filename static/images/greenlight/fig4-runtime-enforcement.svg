@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:var(--font-mono,monospace);" aria-label="Agent 提议工具调用,强制点裁决后分流:放行执行、拦截并回馈、升级人工">
+  <text x="380" y="26" text-anchor="middle" fill="#d3dae4" font-size="13">运行时:每一次工具调用先过闸,三个出口</text>
+  <defs>
+    <marker id="gl4a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b97a8"/></marker>
+    <marker id="gl4g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2dd4a0"/></marker>
+    <marker id="gl4r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f16a6a"/></marker>
+    <marker id="gl4o" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff8a4c"/></marker>
+    <marker id="gl4rr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c96a6a"/></marker>
+  </defs>
+  <rect x="40" y="125" width="140" height="90" rx="6" fill="rgba(77,159,255,0.12)" stroke="#4d9fff"/>
+  <text x="110" y="158" text-anchor="middle" fill="#d3dae4" font-size="12">LLM Agent</text>
+  <text x="110" y="178" text-anchor="middle" fill="#8b97a8" font-size="9.5">提议调用:</text>
+  <text x="110" y="194" text-anchor="middle" fill="#8fbfaf" font-size="9">send_refund($600)</text>
+  <line x1="180" y1="170" x2="298" y2="170" stroke="#8b97a8" stroke-width="1.3" marker-end="url(#gl4a)"/>
+  <text x="240" y="158" text-anchor="middle" fill="#8b97a8" font-size="10">工具调用请求</text>
+  <rect x="302" y="120" width="160" height="100" rx="6" fill="rgba(56,207,238,0.08)" stroke="#38cfee"/>
+  <text x="382" y="145" text-anchor="middle" fill="#d3dae4" font-size="12">强制点</text>
+  <text x="382" y="164" text-anchor="middle" fill="#8b97a8" font-size="9.5">网关策略引擎 /</text>
+  <text x="382" y="179" text-anchor="middle" fill="#8b97a8" font-size="9.5">Strands Box 沙箱</text>
+  <text x="382" y="200" text-anchor="middle" fill="#6faebe" font-size="9">策略不可见、不可改</text>
+  <polyline points="462,150 520,150 520,86 556,86" fill="none" stroke="#2dd4a0" stroke-width="1.5" marker-end="url(#gl4g)"/>
+  <rect x="560" y="60" width="150" height="52" rx="5" fill="rgba(45,212,160,0.10)" stroke="rgba(45,212,160,0.5)"/>
+  <text x="635" y="82" text-anchor="middle" fill="#7ee8c6" font-size="11">放行执行 ✓</text>
+  <text x="635" y="99" text-anchor="middle" fill="#8fbfaf" font-size="9">直达业务工具</text>
+  <line x1="462" y1="170" x2="556" y2="170" stroke="#f16a6a" stroke-width="1.5" marker-end="url(#gl4r)"/>
+  <rect x="560" y="144" width="150" height="52" rx="5" fill="rgba(241,106,106,0.10)" stroke="rgba(241,106,106,0.5)"/>
+  <text x="635" y="166" text-anchor="middle" fill="#f5b5b5" font-size="11">拦截 ✗</text>
+  <text x="635" y="183" text-anchor="middle" fill="#e08585" font-size="9">动作不执行</text>
+  <polyline points="462,190 520,190 520,254 556,254" fill="none" stroke="#ff8a4c" stroke-width="1.6" marker-end="url(#gl4o)"/>
+  <rect x="560" y="228" width="150" height="52" rx="5" fill="rgba(255,138,76,0.10)" stroke="#ff8a4c" stroke-width="1.8"/>
+  <text x="635" y="250" text-anchor="middle" fill="#ffd9c2" font-size="11">★ 升级人工</text>
+  <text x="635" y="267" text-anchor="middle" fill="#e8a583" font-size="9">高风险/未覆盖情形</text>
+  <polyline points="635,196 635,318 110,318 110,217" fill="none" stroke="#c96a6a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#gl4rr)"/>
+  <text x="372" y="308" text-anchor="middle" fill="#c96a6a" font-size="10">拦截原因回馈 LLM —— 当轮自我纠正,而非死锁</text>
+  <text x="382" y="240" text-anchor="middle" fill="#8b97a8" font-size="9.5">模式:log only ⇄ enforce(先只记录,后真拦截)</text>
+  <text x="380" y="336" text-anchor="middle" fill="#6b7686" font-size="9.5">Greenlight 只负责写与查策略,强制由网关/沙箱本地执行——治理层与运行层解耦</text>
+</svg>

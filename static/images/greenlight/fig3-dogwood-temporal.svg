@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="100%" style="max-width:760px;display:block;margin:0 auto;font-family:var(--font-mono,monospace);" aria-label="同一会话内两条调用轨迹:先核验身份再重置密码被放行,未核验直接重置被拦截">
+  <text x="380" y="26" text-anchor="middle" fill="#d3dae4" font-size="13">Dogwood = Cedar + 时序轴:规则回看同一会话的先前调用</text>
+  <text x="60" y="58" text-anchor="start" fill="#8b97a8" font-size="10.5" font-style="italic">规则:重置密码前,同一会话内必须先调用身份核验</text>
+  <defs>
+    <marker id="gl3g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2dd4a0"/></marker>
+    <marker id="gl3r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f16a6a"/></marker>
+    <marker id="gl3w" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8b97a8"/></marker>
+  </defs>
+  <text x="60" y="86" text-anchor="start" fill="#6b7686" font-size="10">session-123 · 轨迹 A</text>
+  <rect x="60" y="95" width="150" height="40" rx="5" fill="rgba(45,212,160,0.13)" stroke="#2dd4a0"/>
+  <text x="135" y="112" text-anchor="middle" fill="#c9f5e6" font-size="10.5">t1 verify_identity</text>
+  <text x="135" y="127" text-anchor="middle" fill="#8fbfaf" font-size="9.5">身份核验 ✓</text>
+  <line x1="210" y1="115" x2="268" y2="115" stroke="#8b97a8" stroke-width="1.3" marker-end="url(#gl3w)"/>
+  <rect x="272" y="95" width="150" height="40" rx="5" fill="rgba(45,212,160,0.13)" stroke="#2dd4a0"/>
+  <text x="347" y="112" text-anchor="middle" fill="#c9f5e6" font-size="10.5">t2 reset_password</text>
+  <text x="347" y="127" text-anchor="middle" fill="#8fbfaf" font-size="9.5">重置密码</text>
+  <line x1="422" y1="115" x2="466" y2="115" stroke="#2dd4a0" stroke-width="1.8" marker-end="url(#gl3g)"/>
+  <rect x="474" y="92" width="180" height="46" rx="5" fill="none" stroke="rgba(45,212,160,0.45)"/>
+  <text x="564" y="112" text-anchor="middle" fill="#7ee8c6" font-size="11.5">策略:放行 ✓</text>
+  <text x="564" y="129" text-anchor="middle" fill="#8fbfaf" font-size="9.5">时序前置已满足</text>
+  <text x="60" y="186" text-anchor="start" fill="#6b7686" font-size="10">session-123 · 轨迹 B</text>
+  <rect x="60" y="195" width="150" height="40" rx="5" fill="rgba(138,141,147,0.12)" stroke="#4a5568"/>
+  <text x="135" y="212" text-anchor="middle" fill="#a8b3c5" font-size="10.5">t1 lookup_user</text>
+  <text x="135" y="227" text-anchor="middle" fill="#6b7686" font-size="9.5">查询用户(未核验)</text>
+  <line x1="210" y1="215" x2="268" y2="215" stroke="#8b97a8" stroke-width="1.3" marker-end="url(#gl3w)"/>
+  <rect x="272" y="195" width="150" height="40" rx="5" fill="rgba(241,106,106,0.10)" stroke="#f16a6a"/>
+  <text x="347" y="212" text-anchor="middle" fill="#f5b5b5" font-size="10.5">t2 reset_password</text>
+  <text x="347" y="227" text-anchor="middle" fill="#e08585" font-size="9.5">重置密码</text>
+  <line x1="422" y1="215" x2="466" y2="215" stroke="#f16a6a" stroke-width="1.8" marker-end="url(#gl3r)"/>
+  <rect x="474" y="192" width="180" height="46" rx="5" fill="none" stroke="rgba(241,106,106,0.5)"/>
+  <text x="564" y="212" text-anchor="middle" fill="#f5b5b5" font-size="11.5">策略:拦截 ✗</text>
+  <text x="564" y="229" text-anchor="middle" fill="#e08585" font-size="9.5">时序前置缺失</text>
+  <text x="380" y="286" text-anchor="middle" fill="#6b7686" font-size="10">时序回看仅限同一会话(header 标识);跨会话历史不在证明域——这是第六节要谈的结构性边界之一</text>
+</svg>
