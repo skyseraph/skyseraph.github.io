@@ -1,0 +1,61 @@
+{{/* 赞助 / 打赏卡片：挂在文章页底部（post-nav 与 comments 之间）。
+     渠道由 hugo.toml [params.sponsor] 配置，留空的渠道不渲染。
+     Buy Me a Coffee / GitHub Sponsors 为链接按钮；微信赞赏码、支付宝
+     收款码配置后并排展示，点击可放大查看。 */}}
+{{ $s := .Site.Params.sponsor }}
+{{ if and $s (default false $s.enabled) }}
+
+<div class="sponsor-box">
+  <div class="sponsor-divider" aria-hidden="true"></div>
+  {{ with $s.message }}
+  <p class="sponsor-msg">
+    <span class="lang-zh">{{ . }}</span>
+    <span class="lang-en">If this helped, you can buy me a coffee ☕</span>
+  </p>
+  {{ end }}
+
+  <div class="sponsor-actions">
+    {{ with $s.buyMeACoffee }}
+    <a class="sponsor-btn sponsor-btn-bmc" href="https://www.buymeacoffee.com/{{ . }}" target="_blank" rel="noopener" aria-label="Buy Me a Coffee">
+      <span class="sponsor-bmc-icon" aria-hidden="true">☕</span>
+      <span class="lang-zh">请我喝杯咖啡</span>
+      <span class="lang-en">Buy me a coffee</span>
+    </a>
+    {{ end }}
+    {{ with $s.githubSponsors }}
+    <a class="sponsor-btn sponsor-btn-gh" href="https://github.com/sponsors/{{ . }}" target="_blank" rel="noopener" aria-label="GitHub Sponsors">
+      <span class="sponsor-gh-icon" aria-hidden="true">♥</span>
+      <span class="lang-zh">GitHub 赞助</span>
+      <span class="lang-en">Sponsor on GitHub</span>
+    </a>
+    {{ end }}
+    {{ with $s.koFi }}
+    <a class="sponsor-btn sponsor-btn-kofi" href="https://ko-fi.com/{{ . }}" target="_blank" rel="noopener" aria-label="Ko-fi">
+      <span class="sponsor-kofi-icon" aria-hidden="true">🎄</span>
+      <span class="lang-zh">Ko-fi 支持</span>
+      <span class="lang-en">Support on Ko-fi</span>
+    </a>
+    {{ end }}
+  </div>
+
+  {{ $wechat := $s.wechatReward | default "" }}
+  {{ $alipay := $s.alipayReward | default "" }}
+  {{ if or $wechat $alipay }}
+  <div class="sponsor-qr-row">
+    {{ with $wechat }}
+    <figure class="sponsor-qr">
+      <img src="{{ . }}" alt="微信赞赏码" loading="lazy">
+      <figcaption><span class="lang-zh">微信赞赏</span><span class="lang-en">WeChat</span></figcaption>
+    </figure>
+    {{ end }}
+    {{ with $alipay }}
+    <figure class="sponsor-qr">
+      <img src="{{ . }}" alt="支付宝收款码" loading="lazy">
+      <figcaption><span class="lang-zh">支付宝</span><span class="lang-en">Alipay</span></figcaption>
+    </figure>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+
+{{ end }}

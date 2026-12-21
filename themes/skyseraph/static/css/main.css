@@ -1849,6 +1849,7 @@ html {
   .ainews-grid { grid-template-columns: 1fr; }
   .ainews-tldr { flex-direction: column; gap: 6px; }
 }
+
 /* ============================================
    Video Section（视频专栏）
    ============================================ */
@@ -2090,4 +2091,92 @@ html {
   font-size: 0.82rem;
   color: var(--text-dim);
   margin: 4px 0;
+}
+
+/* ============================================
+   Sponsor / Buy Me a Coffee（文章底部打赏）
+   ============================================ */
+.sponsor-box {
+  max-width: 640px;
+  margin: 44px auto 0;
+  text-align: center;
+}
+.sponsor-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 25%, var(--border) 75%, transparent);
+  margin-bottom: 30px;
+}
+.sponsor-msg {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+.sponsor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.sponsor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 22px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.sponsor-btn:hover { transform: translateY(-2px); }
+.sponsor-btn span.lang-zh, .sponsor-btn span.lang-en { display: inherit; }
+.sponsor-btn-bmc {
+  background: #ffdd00;
+  color: #0d1117;
+  border: 1px solid #ffdd00;
+}
+.sponsor-btn-bmc:hover { box-shadow: 0 4px 18px rgba(255, 221, 0, 0.25); }
+.sponsor-btn-gh {
+  background: rgba(139, 148, 158, 0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.sponsor-btn-gh:hover { border-color: #bc4c00; box-shadow: 0 4px 18px rgba(188, 76, 0, 0.18); }
+.sponsor-btn-gh .sponsor-gh-icon { color: #bc4c00; }
+.sponsor-btn-kofi {
+  background: rgba(255, 90, 130, 0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.sponsor-btn-kofi:hover { border-color: #ff5a82; box-shadow: 0 4px 18px rgba(255, 90, 130, 0.15); }
+.sponsor-bmc-icon, .sponsor-gh-icon, .sponsor-kofi-icon { font-size: 0.95rem; line-height: 1; }
+
+.sponsor-qr-row {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 24px;
+}
+.sponsor-qr {
+  margin: 0;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s;
+}
+.sponsor-qr:hover { border-color: var(--cyan); }
+.sponsor-qr img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #fff;
+}
+.sponsor-qr figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
 }

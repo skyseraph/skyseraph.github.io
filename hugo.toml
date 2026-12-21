@@ -20,6 +20,17 @@ buildFuture = true
 
   imageBase = "https://cdn.jsdelivr.net/gh/skyseraph/skyseraph.github.io@main/static/images"
 
+  # 赞助 / 打赏（文章底部卡片 + GitHub FUNDING.yml）
+  # 留空 "" 的渠道不会渲染；赞赏码图片请放到 static/images/sponsor/ 下
+  [params.sponsor]
+    enabled = true
+    message = "如果内容帮到了你，可以请我喝杯咖啡 ☕"
+    buyMeACoffee = "skyseraph"      # buymeacoffee.com/<用户名>
+    githubSponsors = ""             # github.com/sponsors/<用户名>（开通后填入）
+    koFi = ""                       # ko-fi.com/<用户名>
+    wechatReward = "/images/sponsor/wechat-reward.jpg"   # 微信赞赏码
+    alipayReward = "/images/sponsor/alipay-reward.jpg"   # 支付宝收款码
+
   [params.giscus]
     enabled = true
     repo = "skyseraph/skyseraph.github.io"
@@ -58,11 +69,11 @@ buildFuture = true
     name = "闪念"
     url = "/thoughts/"
     weight = 6
-
   [[menu.main]]
     name = "视频"
     url = "/video/"
-    weight = 6.5  [[menu.main]]
+    weight = 6.5
+  [[menu.main]]
     name = "About"
     url = "/about/"
     weight = 7

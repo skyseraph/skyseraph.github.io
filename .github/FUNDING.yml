@@ -1,0 +1,8 @@
+# GitHub 仓库页的 Sponsor 支持渠道（gh pages 站点仓库）
+# 说明：
+#   github: GitHub Sponsors 用户名（仓库页出现 "Sponsor" 按钮）
+#   buy_me_a_coffee: buymeacoffee.com/<用户名>，仅填用户名
+#   账号变更时同步修改 hugo.toml 的 [params.sponsor]
+# GitHub Sponsors 大陆暂不支持收款，开通后取消下行注释：
+# github: skyseraph
+buy_me_a_coffee: skyseraph
