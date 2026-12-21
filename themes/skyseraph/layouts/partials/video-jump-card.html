@@ -1,0 +1,35 @@
+{{/* 视频跳转卡片：未开放站外 iframe 播放的平台（抖音等）用封面卡片 + 一键跳转。
+     入参：dict ctx（页面）、platform、url、cover */}}
+{{ $ctx := .ctx }}
+{{ $platform := .platform }}
+{{ $url := .url }}
+{{ $cover := .cover }}
+{{ $urlOk := false }}
+{{ if and $url (findRE "^https?://" $url 1) }}{{ $urlOk = true }}{{ end }}
+
+{{ $badge := "视频" }}
+{{ $hint := "打开原站播放" }}
+{{ if eq $platform "douyin" }}{{ $badge = "抖音" }}{{ $hint = "在抖音打开播放 ↗" }}
+{{ else if eq $platform "bilibili" }}{{ $badge = "B站" }}{{ $hint = "在 B 站打开播放 ↗" }}
+{{ else if eq $platform "youtube" }}{{ $badge = "YouTube" }}{{ $hint = "在 YouTube 打开播放 ↗" }}
+{{ end }}
+
+<div class="video-embed video-jump-wrap">
+  <a class="video-jump-card" href="{{ if $urlOk }}{{ $url }}{{ else }}javascript:void(0){{ end }}"{{ if $urlOk }} target="_blank" rel="noopener"{{ end }}>
+    <div class="video-jump-cover">
+      {{ if $cover }}
+      <img src="{{ $cover }}" alt="{{ $ctx.Title }}" loading="lazy">
+      {{ else }}
+      <div class="video-jump-fallback">
+        <span class="video-jump-fallback-icon">▶</span>
+        <span class="video-jump-fallback-text">{{ $badge }} · 站外视频</span>
+      </div>
+      {{ end }}
+      <span class="video-platform-badge">{{ $badge }}</span>
+    </div>
+    <div class="video-jump-bar">
+      <span>{{ if $urlOk }}{{ $hint }}{{ else }}未提供播放链接{{ end }}</span>
+      <span class="video-jump-arrow">↗</span>
+    </div>
+  </a>
+</div>

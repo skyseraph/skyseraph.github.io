@@ -1,0 +1,48 @@
+{{ define "main" }}
+<div class="container">
+
+  <div class="video-single" style="padding: 32px 0;">
+
+    <div class="video-single-head">
+      <h1 class="video-single-title">{{ .Title }}</h1>
+      <div class="video-single-meta">
+        <span class="video-platform-badge-inline">{{ lower (.Params.platform | default "link") }}</span>
+        {{ with .Params.duration }}<span class="video-single-duration">{{ . }}</span>{{ end }}
+        {{ with .Params.author }}<span class="video-single-author">{{ . }}</span>{{ end }}
+        <span class="video-single-date">
+          <span class="lang-zh">{{ .Date.Format "2006年01月02日" }}</span>
+          <span class="lang-en">{{ .Date.Format "Jan 02, 2006" }}</span>
+        </span>
+      </div>
+    </div>
+
+    {{ partial "video-embed.html" . }}
+
+    {{ if .Params.description }}
+    <p class="video-single-desc">{{ .Params.description }}</p>
+    {{ end }}
+
+    {{ if .Content }}
+    <article class="prose video-single-body">{{ .Content }}</article>
+    {{ end }}
+
+    {{ if .Params.tags }}
+    <div class="video-single-tags">
+      {{ range .Params.tags }}
+      <a href="{{ "/video/" | relURL }}" class="tag">#{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if .Params.sourceUrl }}
+    <p class="video-single-origin">
+      原始链接：<a href="{{ .Params.sourceUrl }}" target="_blank" rel="noopener">{{ .Params.sourceUrl }}</a>
+    </p>
+    {{ end }}
+
+  </div>
+
+  {{ partial "comments.html" . }}
+
+</div>
+{{ end }}

@@ -58,7 +58,11 @@ buildFuture = true
     name = "闪念"
     url = "/thoughts/"
     weight = 6
+
   [[menu.main]]
+    name = "视频"
+    url = "/video/"
+    weight = 6.5  [[menu.main]]
     name = "About"
     url = "/about/"
     weight = 7

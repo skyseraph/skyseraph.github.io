@@ -1,0 +1,51 @@
+{{/* 视频嵌入器：按 front matter 的 platform 渲染。
+     bilibili / youtube → 官方 iframe 内嵌播放；
+     douyin / 其他平台  → 封面卡片 + 跳转原站播放（抖音未开放站外 iframe）；
+     file               → 本地 <video> 标签。
+     依赖 front matter：platform（bilibili|youtube|douyin|file|link），
+     videoId（BV号 / YouTube ID），url（原站链接），cover（可选封面）。 */}}
+{{ $platform := lower (.Params.platform | default "link") }}
+{{ $id := .Params.videoId | default "" }}
+{{ $url := .Params.sourceUrl | default "" }}
+{{ $cover := .Params.cover | default "" }}
+{{ $idOk := false }}
+{{ $urlOk := false }}
+{{ if and $id (findRE "^[A-Za-z0-9_-]{6,}$" $id 1) }}{{ $idOk = true }}{{ end }}
+{{ if and $url (findRE "^https?://" $url 1) }}{{ $urlOk = true }}{{ end }}
+
+{{ if eq $platform "bilibili" }}
+  {{ if $idOk }}
+  <div class="video-embed">
+    <iframe src="https://player.bilibili.com/player.html?bvid={{ $id }}&amp;page=1&amp;high_quality=1&amp;danmaku=0&amp;autoplay=0"
+      scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
+      loading="lazy" title="{{ .Title }}"></iframe>
+  </div>
+  {{ else }}
+  {{ partial "video-jump-card.html" (dict "ctx" . "platform" $platform "url" $url "cover" $cover) }}
+  {{ end }}
+
+{{ else if eq $platform "youtube" }}
+  {{ if $idOk }}
+  <div class="video-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}?rel=0"
+      frameborder="0" allowfullscreen="true"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
+      loading="lazy" title="{{ .Title }}"></iframe>
+  </div>
+  {{ else }}
+  {{ partial "video-jump-card.html" (dict "ctx" . "platform" $platform "url" $url "cover" $cover) }}
+  {{ end }}
+
+{{ else if eq $platform "file" }}
+  <div class="video-embed">
+    <video controls preload="metadata"{{ with $cover }} poster="{{ . }}"{{ end }}>
+      <source src="{{ $url }}" type="video/mp4">
+    </video>
+  </div>
+
+{{ else }}
+  {{/* douyin 及其他未开放站内播放的平台：跳转卡片 */}}
+  {{ partial "video-jump-card.html" (dict "ctx" . "platform" $platform "url" $url "cover" $cover) }}
+
+{{ end }}

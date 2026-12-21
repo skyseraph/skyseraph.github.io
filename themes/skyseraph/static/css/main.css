@@ -1849,3 +1849,245 @@ html {
   .ainews-grid { grid-template-columns: 1fr; }
   .ainews-tldr { flex-direction: column; gap: 6px; }
 }
+/* ============================================
+   Video Section（视频专栏）
+   ============================================ */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 24px 0;
+}
+.video-card {
+  text-decoration: none;
+  display: block;
+}
+.video-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.video-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+.video-card:hover .video-cover img { transform: scale(1.03); }
+.video-cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1420 0%, #16202e 60%, #1a2436 100%);
+}
+.video-cover-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.03);
+}
+.video-card:hover .video-cover-icon { color: var(--cyan); border-color: var(--cyan); }
+.video-platform-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+.video-duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+.video-card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 10px 0 4px;
+}
+.video-card:hover .video-card-title { color: var(--cyan); }
+.video-card-meta {
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+}
+.video-filter-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 3px 10px;
+  font-size: 0.73rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.video-filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.video-filter-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 212, 255, 0.06); }
+
+/* 播放页 */
+.video-single { max-width: 880px; }
+.video-single-title {
+  font-size: 1.4rem;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.video-single-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+.video-platform-badge-inline {
+  font-size: 0.7rem;
+  padding: 2px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.06);
+}
+.video-single-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 20px 0 0;
+}
+.video-single-body { margin-top: 16px; }
+.video-single-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.video-single-origin {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  word-break: break-all;
+}
+.video-single-origin a { color: var(--cyan); text-decoration: none; }
+.video-single-origin a:hover { text-decoration: underline; }
+
+/* 嵌入播放器（16:9） */
+.video-embed {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+.video-embed iframe,
+.video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-jump-wrap { background: var(--bg-card); }
+.video-jump-card {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.video-jump-cover {
+  position: relative;
+  height: 100%;
+  background: #000;
+}
+.video-jump-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-jump-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1420 0%, #16202e 60%, #1a2436 100%);
+}
+.video-jump-fallback-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.03);
+}
+.video-jump-card:hover .video-jump-fallback-icon { color: var(--cyan); border-color: var(--cyan); }
+.video-jump-fallback-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+.video-jump-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: rgba(10, 14, 20, 0.82);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid var(--border);
+}
+.video-jump-card:hover .video-jump-bar span:first-child { color: var(--cyan); }
+.video-jump-arrow { color: var(--text-dim); }
+.video-jump-card:hover .video-jump-arrow { color: var(--cyan); }
+.video-empty {
+  padding: 60px 0 40px;
+  text-align: center;
+}
+.video-empty-icon { font-size: 34px; opacity: 0.6; margin-bottom: 12px; }
+.video-empty p {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin: 4px 0;
+}

@@ -1,0 +1,113 @@
+{{ define "main" }}
+<div class="container">
+
+  <div class="page-header">
+    <h1>
+      <span class="lang-zh">视频</span>
+      <span class="lang-en">Videos</span>
+    </h1>
+    <p>
+      <span class="lang-zh">收藏与制作的视频：B 站 / YouTube 站内播放，抖音等平台跳转观看</span>
+      <span class="lang-en">Watch inline or jump to the platform</span>
+    </p>
+  </div>
+
+  {{/* 平台过滤 */}}
+  {{ $allPlats := slice }}
+  {{ range where .Site.RegularPages "Type" "video" }}
+    {{ $p := lower (.Params.platform | default "link") }}
+    {{ if not (in $allPlats $p) }}
+      {{ $allPlats = $allPlats | append $p }}
+    {{ end }}
+  {{ end }}
+  {{ $platOrder := slice }}
+  {{ range slice "bilibili" "douyin" "youtube" "file" }}
+    {{ if in $allPlats . }}{{ $platOrder = $platOrder | append . }}{{ end }}
+  {{ end }}
+  {{ range $allPlats }}
+    {{ if not (in $platOrder .) }}{{ $platOrder = $platOrder | append . }}{{ end }}
+  {{ end }}
+  {{ if gt (len $platOrder) 1 }}
+  <div style="padding: 16px 0 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+    <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-dim); margin-right:4px;">platform:</span>
+    <button class="video-filter-btn active" data-platform="all">全部</button>
+    {{ range $platOrder }}
+    <button class="video-filter-btn" data-platform="{{ . }}">{{ . }}</button>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ $all := where .Site.RegularPages "Type" "video" }}
+  {{ $all = where $all "Date" "<=" now }}
+  {{ $all = sort $all "Date" "desc" }}
+  {{ $paginator := .Paginate $all 12 }}
+
+  {{ if eq (len $all) 0 }}
+  <div class="video-empty">
+    <div class="video-empty-icon">🎬</div>
+    <p class="lang-zh">视频整理中，敬请期待</p>
+    <p class="lang-en">Videos coming soon</p>
+  </div>
+  {{ end }}
+
+  <div class="video-grid">
+    {{ range $paginator.Pages }}
+    <a href="{{ .RelPermalink }}" class="video-card" data-platform="{{ lower (.Params.platform | default "link") }}">
+      <div class="video-cover">
+        {{ with .Params.cover }}
+        <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        {{ else }}
+        <div class="video-cover-fallback">
+          <span class="video-cover-icon">▶</span>
+        </div>
+        {{ end }}
+        <span class="video-platform-badge">{{ lower (.Params.platform | default "link") }}</span>
+        {{ with .Params.duration }}
+        <span class="video-duration">{{ . }}</span>
+        {{ end }}
+      </div>
+      <div class="video-card-info">
+        <div class="video-card-title">{{ .Title }}</div>
+        <div class="video-card-meta">
+          <span class="lang-zh">{{ .Date.Format "2006-01-02" }}</span>
+          <span class="lang-en">{{ .Date.Format "Jan 02, 2006" }}</span>
+        </div>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+
+  {{ if gt $paginator.TotalPages 1 }}
+  <div class="pagination">
+    {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&laquo;</a>{{ end }}
+    {{ range $paginator.Pagers }}
+      {{ if eq . $paginator }}
+      <span class="current">{{ .PageNumber }}</span>
+      {{ else }}
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+      {{ end }}
+    {{ end }}
+    {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">&raquo;</a>{{ end }}
+  </div>
+  {{ end }}
+
+</div>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.video-filter-btn');
+  var cards = document.querySelectorAll('.video-card');
+  if (!btns.length || !cards.length) return;
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      var p = b.getAttribute('data-platform');
+      cards.forEach(function (c) {
+        c.style.display = (p === 'all' || c.getAttribute('data-platform') === p) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{{ end }}
