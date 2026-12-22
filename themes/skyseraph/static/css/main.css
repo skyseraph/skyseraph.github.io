@@ -2180,3 +2180,87 @@ html {
   font-size: 0.72rem;
   color: var(--text-dim);
 }
+
+/* 二维码卡片可点击 + 点击放大灯箱 */
+.sponsor-qr {
+  border: none;
+  background: var(--bg-card);
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+.sponsor-qr:hover { border-color: var(--cyan); }
+.sponsor-qr:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.sponsor-qr-caption {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+.sponsor-qr:hover .sponsor-qr-caption { color: var(--cyan); }
+.sponsor-qr-hint {
+  margin: 20px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.sponsor-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sponsor-lightbox[hidden] { display: none; }
+.sponsor-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 14, 0.84);
+  backdrop-filter: blur(4px);
+}
+.sponsor-lightbox-panel {
+  position: relative;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-width: min(86vw, 420px);
+  animation: sponsorZoom 0.18s ease;
+}
+.sponsor-lightbox-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+.sponsor-lightbox-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.sponsor-lightbox-close {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sponsor-lightbox-close:hover { color: var(--cyan); border-color: var(--cyan); }
+@keyframes sponsorZoom {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

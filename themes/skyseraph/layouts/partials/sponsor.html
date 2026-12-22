@@ -1,7 +1,7 @@
 {{/* 赞助 / 打赏卡片：挂在文章页底部（post-nav 与 comments 之间）。
      渠道由 hugo.toml [params.sponsor] 配置，留空的渠道不渲染。
      Buy Me a Coffee / GitHub Sponsors 为链接按钮；微信赞赏码、支付宝
-     收款码配置后并排展示，点击可放大查看。 */}}
+     收款码并排展示，点击弹出大图灯箱，方便扫码。 */}}
 {{ $s := .Site.Params.sponsor }}
 {{ if and $s (default false $s.enabled) }}
 
@@ -41,21 +41,74 @@
   {{ $wechat := $s.wechatReward | default "" }}
   {{ $alipay := $s.alipayReward | default "" }}
   {{ if or $wechat $alipay }}
+  <p class="sponsor-qr-hint">
+    <span class="lang-zh">点击二维码可放大扫码</span>
+    <span class="lang-en">Click a QR code to enlarge</span>
+  </p>
   <div class="sponsor-qr-row">
     {{ with $wechat }}
-    <figure class="sponsor-qr">
+    <button type="button" class="sponsor-qr" aria-label="放大查看微信赞赏码">
       <img src="{{ . }}" alt="微信赞赏码" loading="lazy">
-      <figcaption><span class="lang-zh">微信赞赏</span><span class="lang-en">WeChat</span></figcaption>
-    </figure>
+      <span class="sponsor-qr-caption"><span class="lang-zh">微信赞赏</span><span class="lang-en">WeChat</span></span>
+    </button>
     {{ end }}
     {{ with $alipay }}
-    <figure class="sponsor-qr">
+    <button type="button" class="sponsor-qr" aria-label="放大查看支付宝收款码">
       <img src="{{ . }}" alt="支付宝收款码" loading="lazy">
-      <figcaption><span class="lang-zh">支付宝</span><span class="lang-en">Alipay</span></figcaption>
-    </figure>
+      <span class="sponsor-qr-caption"><span class="lang-zh">支付宝</span><span class="lang-en">Alipay</span></span>
+    </button>
     {{ end }}
   </div>
   {{ end }}
 </div>
+
+<script>
+(function () {
+  var box = document.querySelector('.sponsor-box');
+  if (!box) return;
+  var qrs = box.querySelectorAll('.sponsor-qr');
+  if (!qrs.length) return;
+
+  var lb = document.createElement('div');
+  lb.className = 'sponsor-lightbox';
+  lb.hidden = true;
+  lb.innerHTML =
+    '<div class="sponsor-lightbox-backdrop"></div>' +
+    '<figure class="sponsor-lightbox-panel">' +
+    '<button type="button" class="sponsor-lightbox-close" aria-label="关闭">×</button>' +
+    '<img src="" alt="">' +
+    '<figcaption class="sponsor-lightbox-caption"></figcaption>' +
+    '</figure>';
+  document.body.appendChild(lb);
+
+  var img = lb.querySelector('img');
+  var cap = lb.querySelector('.sponsor-lightbox-caption');
+
+  function open(qr) {
+    var qimg = qr.querySelector('img');
+    if (!qimg) return;
+    img.src = qimg.getAttribute('src');
+    img.alt = qimg.alt;
+    cap.textContent = qimg.alt;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.sponsor-lightbox-close').focus();
+  }
+  function close() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  qrs.forEach(function (qr) {
+    qr.addEventListener('click', function () { open(qr); });
+  });
+  lb.querySelector('.sponsor-lightbox-backdrop').addEventListener('click', close);
+  lb.querySelector('.sponsor-lightbox-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
 
 {{ end }}
