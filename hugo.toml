@@ -1,5 +1,5 @@
 baseURL = "https://skyseraph.github.io/"
-languageCode = "zh-CN"
+locale = "zh-CN"
 title = "SkySeraph"
 theme = "skyseraph"
 defaultContentLanguage = "zh"
