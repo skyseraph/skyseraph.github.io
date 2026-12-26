@@ -205,15 +205,10 @@ AI 把"写出正确代码"的门槛降到了零，把"看出错误代码"的门�
 
 抽象论证到此为止，看一个具体任务在两种工作流里的时间分布——"给订单系统加一个退款对账接口"：
 
-```mermaid
-flowchart LR
-    subgraph OLD["旧工作流 · 工程师在流水线中段"]
-        A1["需求评审<br/>10%"] --> B1["设计与写码<br/>65%"] --> C1["自测调试<br/>20%"] --> D1["交付<br/>5%"]
-    end
-    subgraph NEW["新工作流 · 工程师在两端（哑铃化）"]
-        A2["定义问题与规格<br/>25%"] --> B2["agent 生成<br/>3%"] --> C2["验收与归因<br/>60%"] --> D2["签字担责<br/>12%"]
-    end
-```
+<figure style="margin:1.5em 0;text-align:center">
+  <img src="/images/2026/workflow-dumbbell.svg" alt="同一任务在旧工作流与新工作流中的工程师时间分布对比" loading="lazy" style="width:100%;max-width:900px;height:auto"/>
+  <figcaption style="font-size:0.9em;color:#888;margin-top:0.5em">图 1 · 同一任务，两种工作流：工程师时间的哑铃化</figcaption>
+</figure>
 
 | 环节 | 旧工作流 | 新工作流 | 变化含义 |
 | --- | --- | --- | --- |
@@ -244,72 +239,10 @@ flowchart LR
 
 四层能力的结构与位置，一张图总结：
 
-<svg viewBox="0 0 1128 512" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" role="img" aria-label="判断力四层能力模型：越往上越难被 AI 替代，稀缺性与定价权越高">
-  <defs>
-    <marker id="arwUp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#eb6834"/></marker>
-    <marker id="arwGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8a8d93"/></marker>
-  </defs>
-  <style>
-    svg text { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
-    .name { font-size: 15px; font-weight: 700; fill: #1c1c1e; }
-    .gist { font-size: 12.5px; fill: #555555; }
-    .anti { font-size: 11px; fill: #9a9a9a; }
-    .axis { font-size: 12.5px; font-weight: 600; fill: #444444; }
-    .cap  { font-size: 11px; fill: #8a8d93; }
-  </style>
-
-  <text x="564" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1c1e">判断力四层模型：越往上，越难被替代</text>
-
-  <!-- L4 承担责任 -->
-  <rect x="210" y="52" width="560" height="84" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
-  <rect x="218" y="60" width="4" height="68" fill="#eb6834"/>
-  <text x="238" y="84" class="name">④ 承担责任 —— 签字权无法外包</text>
-  <text x="238" y="112" class="gist">错了谁扛：可被追责的判断，才有定价权</text>
-  <text x="560" y="100" class="anti">⚠ 反模式：甩锅给 AI</text>
-
-  <!-- L3 做出取舍 -->
-  <rect x="210" y="150" width="560" height="84" rx="6" fill="#fdf4dd" stroke="#eda100" stroke-width="1"/>
-  <rect x="218" y="158" width="4" height="68" fill="#eda100"/>
-  <text x="238" y="182" class="name">③ 做出取舍 —— 在约束下选择不做什么</text>
-  <text x="238" y="210" class="gist">取舍的本质不是选优，而是由谁接受代价</text>
-  <text x="560" y="198" class="anti">⚠ 反模式：方案搬运工</text>
-
-  <!-- L2 验收结果 -->
-  <rect x="210" y="248" width="560" height="84" rx="6" fill="#e6f6f0" stroke="#1baf7a" stroke-width="1"/>
-  <rect x="218" y="256" width="4" height="68" fill="#1baf7a"/>
-  <text x="238" y="280" class="name">② 验收结果 —— 为过剩的生成端补上验证瓶颈</text>
-  <text x="238" y="308" class="gist">你只能验收你分辨率以内的错误</text>
-  <text x="560" y="296" class="anti">⚠ 反模式：绿灯盖章员</text>
-
-  <!-- L1 定义问题 -->
-  <rect x="210" y="346" width="560" height="84" rx="6" fill="#e8f0fb" stroke="#2a78d6" stroke-width="1"/>
-  <rect x="218" y="354" width="4" height="68" fill="#2a78d6"/>
-  <text x="238" y="378" class="name">① 定义问题 —— 把模糊现实翻译成规格</text>
-  <text x="238" y="406" class="gist">方向的质量决定后面 97% 自动化环节的产出上限</text>
-  <text x="560" y="394" class="anti">⚠ 反模式：需求传声筒</text>
-
-  <!-- L0 基座 -->
-  <rect x="210" y="444" width="560" height="44" rx="6" fill="#eeeef0" stroke="#8a8d93" stroke-width="1"/>
-  <text x="490" y="471" text-anchor="middle" class="gist">L0 底层工程手感 —— 执行经验不消失，而是变成训练判断力的数据</text>
-
-  <!-- L0 支撑 L1 的虚线 -->
-  <path d="M 202 466 L 202 400" fill="none" stroke="#8a8d93" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arwGray)"/>
-  <text x="60" y="440" class="cap">没有这一层，</text>
-  <text x="60" y="458" class="cap">上面四层</text>
-  <text x="60" y="476" class="cap">都是空中楼阁</text>
-
-  <!-- 右侧稀缺性标尺 -->
-  <path d="M 900 460 L 900 96" fill="none" stroke="#eb6834" stroke-width="2" marker-end="url(#arwUp)"/>
-  <text x="914" y="170" class="axis">稀缺性 ↑</text>
-  <text x="914" y="196" class="axis">定价权 ↑</text>
-  <text x="914" y="420" class="axis">AI 可替代性 ↓</text>
-  <text x="914" y="446" class="cap">（制度边界，</text>
-  <text x="914" y="464" class="cap">而非能力边界）</text>
-
-  <text x="564" y="506" text-anchor="middle" class="cap">工程师的价值分布正从执行层迁往判断层 · 数据实证见正文各节</text>
-</svg>
-
-*图：判断力四层能力模型。L0 基座支撑四层判断，四层沿"AI 可替代性递减"的方向排列，越往上稀缺性与定价权越高。*
+<figure style="margin:1.5em 0;text-align:center">
+  <img src="/images/2026/judgment-four-layers.svg" alt="判断力四层能力模型总结图" loading="lazy" style="width:100%;max-width:900px;height:auto"/>
+  <figcaption style="font-size:0.9em;color:#888;margin-top:0.5em">图 2 · 判断力四层能力模型：L0 基座支撑四层判断，越往上稀缺性与定价权越高</figcaption>
+</figure>
 
 代码正在从资产变成消耗品——生成它几乎免费，丢弃它毫不心疼。而判断不会：它无法被批量生成，无法被复制粘贴，且随经验复利。这三条性质，恰好是"资产"的定义。
 

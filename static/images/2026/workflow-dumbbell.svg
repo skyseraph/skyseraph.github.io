@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1128 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一任务在旧工作流与新工作流中的工程师时间分布对比：执行段坍缩，时间流向两端的定义与验收担责">
+  <defs>
+    <marker id="wfGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8a8d93"/></marker>
+    <marker id="wfOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#eb6834"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+    .node-name { font-size: 14px; font-weight: 600; }
+    .node-pct  { font-size: 17px; font-weight: 700; }
+    .lane { font-size: 13px; font-weight: 700; fill: #444444; }
+    .note { font-size: 12.5px; fill: #666666; }
+    .cap  { font-size: 11px; fill: #8a8d93; }
+  </style>
+
+  <rect x="0" y="0" width="1128" height="372" fill="#ffffff"/>
+  <text x="564" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1c1e">同一任务，两种工作流：工程师时间的哑铃化</text>
+
+  <!-- 上行：旧工作流 -->
+  <text x="40" y="58" class="lane">旧工作流 · 工程师在流水线中段</text>
+  <g>
+    <rect x="40" y="70" width="232" height="66" rx="6" fill="#eeeef0" stroke="#8a8d93" stroke-width="1"/>
+    <text x="156" y="98" text-anchor="middle" class="node-name" fill="#555555">需求评审</text>
+    <text x="156" y="122" text-anchor="middle" class="node-pct" fill="#555555">10%</text>
+    <rect x="300" y="70" width="232" height="66" rx="6" fill="#eeeef0" stroke="#555555" stroke-width="1.5"/>
+    <text x="416" y="98" text-anchor="middle" class="node-name" fill="#444444">设计与写码</text>
+    <text x="416" y="122" text-anchor="middle" class="node-pct" fill="#444444">65%</text>
+    <rect x="560" y="70" width="232" height="66" rx="6" fill="#eeeef0" stroke="#8a8d93" stroke-width="1"/>
+    <text x="676" y="98" text-anchor="middle" class="node-name" fill="#555555">自测调试</text>
+    <text x="676" y="122" text-anchor="middle" class="node-pct" fill="#555555">20%</text>
+    <rect x="820" y="70" width="232" height="66" rx="6" fill="#eeeef0" stroke="#8a8d93" stroke-width="1"/>
+    <text x="936" y="98" text-anchor="middle" class="node-name" fill="#555555">交付</text>
+    <text x="936" y="122" text-anchor="middle" class="node-pct" fill="#555555">5%</text>
+    <line x1="272" y1="103" x2="296" y2="103" stroke="#8a8d93" stroke-width="1.5" marker-end="url(#wfGray)"/>
+    <line x1="532" y1="103" x2="556" y2="103" stroke="#8a8d93" stroke-width="1.5" marker-end="url(#wfGray)"/>
+    <line x1="792" y1="103" x2="816" y2="103" stroke="#8a8d93" stroke-width="1.5" marker-end="url(#wfGray)"/>
+  </g>
+
+  <!-- 下行：新工作流 -->
+  <text x="40" y="176" class="lane" fill="#eb6834">新工作流 · 工程师在两端（哑铃化）</text>
+  <g>
+    <rect x="40" y="188" width="232" height="66" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+    <text x="156" y="216" text-anchor="middle" class="node-name" fill="#1c1c1e">定义问题与规格</text>
+    <text x="156" y="240" text-anchor="middle" class="node-pct" fill="#eb6834">25%</text>
+    <rect x="300" y="188" width="232" height="66" rx="6" fill="#f7f7f7" stroke="#aaaaaa" stroke-width="1" stroke-dasharray="5 3"/>
+    <text x="416" y="216" text-anchor="middle" class="node-name" fill="#8a8d93">agent 生成</text>
+    <text x="416" y="240" text-anchor="middle" class="node-pct" fill="#8a8d93">3%</text>
+    <rect x="560" y="188" width="232" height="66" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+    <text x="676" y="216" text-anchor="middle" class="node-name" fill="#1c1c1e">验收与归因</text>
+    <text x="676" y="240" text-anchor="middle" class="node-pct" fill="#eb6834">60%</text>
+    <rect x="820" y="188" width="232" height="66" rx="6" fill="#fdeee7" stroke="#eb6834" stroke-width="1.5"/>
+    <text x="936" y="216" text-anchor="middle" class="node-name" fill="#1c1c1e">签字担责</text>
+    <text x="936" y="240" text-anchor="middle" class="node-pct" fill="#eb6834">12%</text>
+    <line x1="272" y1="221" x2="296" y2="221" stroke="#eb6834" stroke-width="1.5" marker-end="url(#wfOrange)"/>
+    <line x1="532" y1="221" x2="556" y2="221" stroke="#eb6834" stroke-width="1.5" marker-end="url(#wfOrange)"/>
+    <line x1="792" y1="221" x2="816" y2="221" stroke="#eb6834" stroke-width="1.5" marker-end="url(#wfOrange)"/>
+  </g>
+
+  <!-- 底注 -->
+  <text x="564" y="298" text-anchor="middle" class="note">执行段从 65% 坍缩到 3%，时间流向两端的定义（25%）与验收＋担责（72%）</text>
+  <text x="564" y="320" text-anchor="middle" class="note">橙色 = 人工触点 · 灰色虚线 = 机器环节 · 百分比为工程师时间分布（同一职称，两种工作）</text>
+  <text x="564" y="344" text-anchor="middle" class="cap">纺锤形 → 哑铃形：中段被抽走，留在两端的人拿走溢价</text>
+</svg>
