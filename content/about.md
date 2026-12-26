@@ -183,7 +183,7 @@ Privacy Notice: All enterprise experiences listed are either publicly available 
 
 <span class="lang-zh" style="display:none;">
 
-<p style="margin-top: 20px;">欢迎来到 SkySeraph 的个人站点，创建于 2015 年 12 月（2016 后消失，十年沉寂，2026 伴随 Vibe Coding 再次启航），此前活跃于<a href="https://www.cnblogs.com/skyseraph">博客园</a> / <a href="https://blog.csdn.net/zgzhaobo">CSDN</a>。</p>
+<p style="margin-top: 20px;">欢迎来到 SkySeraph 的个人站点，创建于 2015 年 12 月（2016 后消失，十年沉寂，2026 伴随 Vibe Coding 再次启航），曾经活跃于<a href="https://www.cnblogs.com/skyseraph">博客园</a> / <a href="https://blog.csdn.net/zgzhaobo">CSDN</a>。</p>
 
 <p style="margin-bottom: 40px; color: var(--text-muted);">先后就职于 TCL / BABA / HW</p>
 
@@ -195,25 +195,25 @@ Privacy Notice: All enterprise experiences listed are either publicly available 
   <div class="focus-card">
     <div class="focus-card-icon">🤖</div>
     <div class="focus-card-title">AI / LLM / Agent</div>
-    <div class="focus-card-desc">数据工程、评测工程、SkillStudio、ModelAgent、VerifyAgent...</div>
+    <div class="focus-card-desc">数据工程/评测工程/Harness工程/Agent、SkillStudio/ModelAgent/VerifyAgent...</div>
   </div>
   
   <div class="focus-card">
     <div class="focus-card-icon">📱</div>
     <div class="focus-card-title">移动互联网</div>
-    <div class="focus-card-desc">Android/iOS/HarmonyOS 全平台，千万级日活工程化</div>
+    <div class="focus-card-desc">Android/iOS/HarmonyOS APP</div>
   </div>
   
   <div class="focus-card">
     <div class="focus-card-icon">👁️</div>
     <div class="focus-card-title">计算机视觉</div>
-    <div class="focus-card-desc">端侧图像处理、OpenCV、嵌入式视觉优化</div>
+    <div class="focus-card-desc">图像处理、计算机视觉/机器视觉、OpenCV/CV/ML</div>
   </div>
   
   <div class="focus-card">
     <div class="focus-card-icon">⚙️</div>
     <div class="focus-card-title">研发效能</div>
-    <div class="focus-card-desc">Code Review 体系、技术布道、组织赋能</div>
+    <div class="focus-card-desc">CMC/Committer/Code Review、研发流程/SDLC、技术布道/组织赋能</div>
   </div>
 </div>
 
@@ -328,14 +328,14 @@ Privacy Notice: All enterprise experiences listed are either publicly available 
 **精选演讲**
 - 2018.9.15 [安卓绿色联盟《游戏自动化测试能力探索和实践》](https://mp.weixin.qq.com/s/sjyiuQV6ZQRNEHKv0Fetkw)，荣获[安卓绿色联盟 2018 年度优秀讲师](https://mp.weixin.qq.com/s/gsiid9_in8A5QUXehaSF2A)
 - 2023.12《LLMGaia：大模型时代的数据质量工程》
-- 2024 [LLMGaia：从数据、模型到应用 — 华为云开发者学堂](https://connect.huaweicloud.com/courses/learn/C101737534854078340/about)
+- 2024 [GAIA：从数据、模型到应用 — 华为云开发者学堂](https://connect.huaweicloud.com/courses/learn/C101737534854078340/about)
 - 2026.9 智能时代下高质量交付的挑战与探索 主题《智能时代，质量的坐标变了：从审核代码到验证意图》
 
 ### 荣誉与奖项
 
 - **行业级**：信通院 AI4SE "银弹" 优秀案例（2023）
-- **企业级**：多次获头部科技企业最高个人技术荣誉（金牌个人 ×2、金牌讲师 ×3等）
-- **早期**：国家奖学金、国家励志奖学金、全国大学生电子设计竞赛奖项、湖南省优秀毕业生等
+- **企业级**：多次获头部科技企业最高个人技术荣誉（金牌个人 ×2、金牌讲师 ×3等等）
+- **早期**：国家奖学金/国家励志奖学金、全国大学生电子设计竞赛奖、湖南省优秀毕业生等
 
 </section>
 
