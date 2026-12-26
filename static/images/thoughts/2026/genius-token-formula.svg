@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天才公式修订版：1903 爱迪生 1% 灵感加 99% 汗水，2026 修订为 1% 灵感加 99% Token，灵感同色同宽从未变便宜，Token 越便宜 1% 越贵">
+  <defs>
+    <marker id="tokArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5c7aa0"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+    .era  { font-size: 13px; font-weight: 700; fill: #555555; }
+    .seg  { font-size: 13px; }
+    .anti { font-size: 12px; font-weight: 600; fill: #eb6834; }
+    .big  { font-size: 20px; font-weight: 700; fill: #1c1c1e; }
+    .note { font-size: 13px; fill: #666666; }
+    .cap  { font-size: 11px; fill: #9a9a9a; }
+    .lg   { font-size: 12px; fill: #555555; }
+  </style>
+
+  <rect x="0" y="0" width="900" height="420" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1c1e">天才公式 · 2026 修订版</text>
+
+  <!-- 图例 -->
+  <rect x="596" y="44" width="12" height="12" fill="#eb6834"/><text x="614" y="55" class="lg">灵感 1%</text>
+  <rect x="686" y="44" width="12" height="12" fill="#e3b04b"/><text x="704" y="55" class="lg">汗水 99%</text>
+  <rect x="784" y="44" width="12" height="12" fill="#bcd2ee"/><text x="802" y="55" class="lg">Token 99%</text>
+
+  <!-- 1903 爱迪生 -->
+  <text x="90" y="84" class="era">1903 · 爱迪生：Genius = 1% Inspiration + 99% Perspiration</text>
+  <rect x="90" y="94" width="8" height="46" fill="#eb6834"/>
+  <rect x="98" y="94" width="752" height="46" fill="#e3b04b"/>
+  <text x="474" y="122" text-anchor="middle" class="seg" fill="#7a5c2e">Perspiration · 汗水：体力 + 时间，成本有底线</text>
+
+  <!-- 汗水 → Token 替换弯箭头 -->
+  <path d="M 740 142 C 800 170, 800 208, 740 236" fill="none" stroke="#5c7aa0" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#tokArrow)"/>
+  <text x="806" y="196" class="lg" fill="#5c7aa0">汗水 → Token</text>
+
+  <!-- 2026 修订 -->
+  <text x="90" y="232" class="era">2026 · 修订：Genius = 1% Inspiration + 99% Token</text>
+  <rect x="90" y="242" width="8" height="46" fill="#eb6834"/>
+  <rect x="98" y="242" width="752" height="46" fill="#bcd2ee"/>
+  <text x="474" y="270" text-anchor="middle" class="seg" fill="#2a5c94">Token · agent 代劳：按百万计价，边际成本趋零</text>
+  <text x="104" y="308" class="anti">↑ 1% 灵感：同色、同宽、同样稀缺，从未变便宜</text>
+
+  <!-- 结论 -->
+  <text x="450" y="348" text-anchor="middle" class="big">Token 越便宜，1% 越贵</text>
+  <text x="450" y="374" text-anchor="middle" class="note">分母无限膨胀时，灵感在产出中的权重不降反升</text>
+  <text x="450" y="400" text-anchor="middle" class="cap">after Edison, 1903 — Genius is one percent inspiration, ninety-nine percent perspiration</text>
+  <text x="880" y="400" text-anchor="end" class="cap" font-style="italic">by SkySeraph</text>
+</svg>
