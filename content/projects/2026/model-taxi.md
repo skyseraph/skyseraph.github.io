@@ -3,7 +3,7 @@ title: "打模 ModelTaxi"
 date: 2026-12-06T21:00:00+08:00
 icon: "🚢"
 description: "像打车一样，叫到适合你的 AI 订阅——开源 AI 大模型订阅指南站"
-status: "wip"
+status: "active"
 github: "skyseraph/model_taxi"
 demo: ""
 tags: ["开源", "AI Coding"]
