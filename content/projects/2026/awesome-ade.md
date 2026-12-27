@@ -1,5 +1,5 @@
 ---
-title: "Awesome ADE 智能体开发环境全景合集"
+title: "Awesome ADE"
 date: 2026-12-27T21:00:00+08:00
 icon: "🗺️"
 description: "568 篇论文 · 347 个开源项目，逐条读过、双语摘要、三维分类，配可组合筛选的网站"
@@ -10,7 +10,7 @@ tags: ["开源", "AI Coding", "Agent"]
 draft: false
 ---
 
-# Awesome ADE：智能体开发环境全景合集
+# Awesome ADE
 
 > ADE（Agentic Development Environment）：编程智能体在其中规划、改文件、跑命令、管 git、修测试，人负责掌舵、审查、合并。
 >
