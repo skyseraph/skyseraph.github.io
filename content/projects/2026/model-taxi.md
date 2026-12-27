@@ -6,7 +6,7 @@ description: "像打车一样，叫到适合你的 AI 订阅——开源 AI 大�
 status: "wip"
 github: "skyseraph/model_taxi"
 demo: ""
-tags: ["开源"]
+tags: ["开源", "AI Coding"]
 draft: false
 ---
 

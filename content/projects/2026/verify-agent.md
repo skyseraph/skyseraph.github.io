@@ -6,7 +6,7 @@ description: "VerifyAgent"
 status: "archived"
 github: "skyseraph/verifyagent"
 demo: ""
-tags: ["开源"]
+tags: ["开源", "AI Coding", "Agent"]
 draft: false
 ---
 
