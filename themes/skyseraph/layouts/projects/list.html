@@ -12,25 +12,25 @@
     </p>
   </div>
 
-  <!-- Tag filter -->
-  {{ $allTags := slice }}
+  <!-- Category filter -->
+  {{ $allCats := slice }}
   {{ range where .Site.RegularPages "Type" "projects" }}
-    {{ range .Params.tags }}
-      {{ $allTags = $allTags | append . }}
+    {{ range .Params.categories }}
+      {{ $allCats = $allCats | append . }}
     {{ end }}
   {{ end }}
-  {{ $allTags = $allTags | uniq }}
-  {{ if $allTags }}
-  <div style="padding: 0 0 24px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; border-bottom:1px solid var(--border);">
+  {{ $allCats = $allCats | uniq }}
+  {{ if $allCats }}
+  <div style="padding: 16px 0 0; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
     <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-dim); margin-right:4px;">tag:</span>
-    {{ range $allTags }}
-    <a href="{{ "/tags/" | relURL }}{{ . | urlize }}" class="tag">#{{ . }}</a>
+    {{ range $allCats }}
+    <a href="{{ "/categories/" | relURL }}{{ . | urlize }}" class="tag">#{{ . }}</a>
     {{ end }}
   </div>
   {{ end }}
 
   <div class="projects-grid">
-    {{ $paginator := .Paginate (sort (where .Site.RegularPages "Type" "projects") "Date" "desc") 8 }}
+    {{ $paginator := .Paginate (sort (where .Site.RegularPages "Type" "projects") "Date" "desc") }}
     {{ range $paginator.Pages }}
     {{ $year := .Date.Format "2006" }}
     {{ $hasDetail := .Content }}
@@ -61,9 +61,9 @@
           <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-dim); flex-shrink:0;">{{ $year }}</span>
         </div>
         {{ with .Params.description }}<div class="project-desc">{{ . }}</div>{{ end }}
-        {{ if .Params.tags }}
+        {{ if .Params.categories }}
         <div class="card-tags" style="margin-bottom:10px;">
-          {{ range .Params.tags }}
+          {{ range .Params.categories }}
           <span class="tag">{{ . }}</span>
           {{ end }}
         </div>

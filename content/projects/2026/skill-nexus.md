@@ -6,7 +6,7 @@ description: "Skill创造平台"
 status: "active"
 github: "iskyseraph/SkillNexus"
 demo: ""
-tags: ["开源", "AI Native", "Agent"]
+categories: ["开源", "AI Native", "Agent"]
 draft: false
 ---
 

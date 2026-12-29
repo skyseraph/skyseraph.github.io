@@ -6,7 +6,7 @@ description: "从 2015 年起持续迭代的个人技术博客，记录 AI/LLM�
 status: "active"
 github: "skyseraph/skyseraph.github.io"
 demo: "https://skyseraph.github.io"
-tags: ["开源"]
+categories: ["开源"]
 ---
 
 从 2015 年第一篇文章到现在，这里记录了我在 AI/LLM、Android 开发、移动架构等方向上的技术积累与思考。博客本身也是一个持续演进的开源项目。
