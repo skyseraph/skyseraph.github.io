@@ -29,7 +29,7 @@ series_issue_prefix: "第"
 series_issue_suffix: "期"
 
 projects_title: "作品"
-projects_subtitle: "我参与开发或独立完成的项目"
+projects_subtitle: "我独立完成的项目"
 projects_tag_label: "tag:"
 projects_status_active: "维护中"
 projects_status_wip: "开发中"
