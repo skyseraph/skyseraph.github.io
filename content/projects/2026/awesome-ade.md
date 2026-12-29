@@ -2,7 +2,7 @@
 title: "Awesome ADE"
 date: 2026-12-27T21:00:00+08:00
 icon: "🗺️"
-description: "568 篇论文 · 347 个开源项目，逐条读过、双语摘要、三维分类，配可组合筛选的网站"
+description: "568 篇论文 · 347 个开源项目，双语摘要、三维分类，配可组合筛选的网站"
 status: "active"
 github: "skyseraph/awesome-ade"
 demo: "https://skyseraph.github.io/awesome-ade/"
@@ -16,7 +16,7 @@ draft: false
 >
 > 网站：<https://skyseraph.github.io/awesome-ade/> · 仓库：<https://github.com/skyseraph/awesome-ade>
 
-把"用智能体开发软件"这个方向的**568 篇论文和 347 个开源项目**逐条读过、写好中英双语摘要、按三维分类（环境 / 过程 / 构件 + 细分维度），配上一个可组合筛选的静态网站和三张关系图谱（引用 4,737 条、论文–项目 24 对、项目星标全景）。元数据每周自动刷新，推荐条目走 Issue 表单自动开草稿 PR。
+把"用智能体开发软件"这个方向的**568 篇论文和 347 个开源项目**、写好中英双语摘要、按三维分类（环境 / 过程 / 构件 + 细分维度），配上一个可组合筛选的静态网站和三张关系图谱（引用 4,737 条、论文–项目 24 对、项目星标全景）。元数据每周自动刷新，推荐条目走 Issue 表单自动开草稿 PR。
 
 ![首页：论文引用网络与项目星标全景双视图](/images/projects/2026/awesome-ade/home-papers.png)
 
