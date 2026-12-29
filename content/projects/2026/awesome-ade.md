@@ -6,7 +6,7 @@ description: "568 篇论文 · 347 个开源项目，双语摘要、三维分类
 status: "active"
 github: "skyseraph/awesome-ade"
 demo: "https://skyseraph.github.io/awesome-ade/"
-tags: ["开源", "AI Coding", "Agent"]
+tags: ["开源", "AI Native", "Agent"]
 draft: false
 ---
 

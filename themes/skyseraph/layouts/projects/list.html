@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="container">
+<div class="container projects-page">
 
   <div class="page-header">
     <h1>
@@ -11,25 +11,6 @@
       <span class="lang-en">Projects I built or contributed to</span>
     </p>
   </div>
-
-  <!-- Year filter -->
-  {{ $allYears := slice }}
-  {{ range where .Site.RegularPages "Type" "projects" }}
-    {{ $year := .Date.Format "2006" }}
-    {{ if not (in $allYears $year) }}
-      {{ $allYears = $allYears | append $year }}
-    {{ end }}
-  {{ end }}
-  {{ $allYears = $allYears | sort }}
-  {{ if gt (len $allYears) 1 }}
-  <div style="padding: 16px 0 12px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-    <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-dim); margin-right:4px;">year:</span>
-    <button class="year-filter-btn active" data-year="all">全部</button>
-    {{ range $allYears }}
-    <button class="year-filter-btn" data-year="{{ . }}">{{ . }}</button>
-    {{ end }}
-  </div>
-  {{ end }}
 
   <!-- Tag filter -->
   {{ $allTags := slice }}
@@ -49,7 +30,8 @@
   {{ end }}
 
   <div class="projects-grid">
-    {{ range where .Site.RegularPages "Type" "projects" }}
+    {{ $paginator := .Paginate (sort (where .Site.RegularPages "Type" "projects") "Date" "desc") 8 }}
+    {{ range $paginator.Pages }}
     {{ $year := .Date.Format "2006" }}
     {{ $hasDetail := .Content }}
     {{ $href := cond (ne .Params.demo nil) .Params.demo .RelPermalink }}
@@ -61,6 +43,9 @@
         <div class="project-title" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             {{ .Title }}
+            {{ with .Params.categories }}
+            {{ range . }}<span class="card-category">{{ . }}</span>{{ end }}
+            {{ end }}
             {{ with .Params.status }}
           <span class="project-status status-{{ . }}">
             {{ if eq . "active" }}
@@ -89,7 +74,7 @@
         <div class="project-links">
           {{ with .Params.github }}
           <span class="project-link">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39-.1 2.64.83 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
             GitHub
           </span>
           {{ end }}
@@ -111,24 +96,18 @@
     {{ end }}
   </div>
 
-<script>
-(function(){
-  var btns = document.querySelectorAll('.year-filter-btn');
-  var cards = document.querySelectorAll('.project-card[data-year]');
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      btns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      var year = btn.getAttribute('data-year');
-      cards.forEach(function(card){
-        if(year === 'all' || card.getAttribute('data-year') === year){
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-})();
-</script>
+  {{ if gt $paginator.TotalPages 1 }}
+  <div class="pagination">
+    {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">&laquo;</a>{{ end }}
+    {{ range $paginator.Pagers }}
+      {{ if eq . $paginator }}
+      <span class="current">{{ .PageNumber }}</span>
+      {{ else }}
+      <a href="{{ .URL }}">{{ .PageNumber }}</a>
+      {{ end }}
+    {{ end }}
+    {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">&raquo;</a>{{ end }}
+  </div>
+  {{ end }}
+
 {{ end }}

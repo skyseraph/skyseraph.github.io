@@ -6,7 +6,7 @@ description: "世界杯 2026 "
 status: "archived"
 github: "skyseraph/world-cup-2026"
 demo: ""
-tags: ["开源", "AI Coding", "Agent"]
+tags: ["开源", "AI Native", "Agent"]
 draft: false
 ---
 
