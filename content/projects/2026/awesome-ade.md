@@ -2,7 +2,7 @@
 title: "Awesome ADE"
 date: 2026-12-27T21:00:00+08:00
 icon: "🗺️"
-description: "568 篇论文 · 347 个开源项目，双语摘要、三维分类，配可组合筛选的网站"
+description: "568 篇论文 · 347 个开源项目，Awesome ADE（Agentic Development Environment）"
 status: "active"
 github: "skyseraph/awesome-ade"
 demo: "https://skyseraph.github.io/awesome-ade/"

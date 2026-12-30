@@ -11,7 +11,4 @@ __pycache__/
 CLAUDE.md
 data/
 data/*.*
-.tmp-ade/
-.tmp-aid/
-.tmp-apd/
-.tmp-theme/
+.tmp-*/
