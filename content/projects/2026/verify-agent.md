@@ -6,7 +6,7 @@ description: "VerifyAgent"
 status: "wip"
 github: "skyseraph/verifyagent"
 demo: ""
-categories: ["开源", "AI Native", "Agent", "Verify]
+categories: ["开源", "AI Native", "Agent", "verify]
 draft: false
 ---
 

@@ -6,7 +6,7 @@ description: "1365 篇论文 · 837 个开源项目，AI Native Verify"
 status: "wip"
 github: "skyseraph/awesome-verify"
 demo: "https://skyseraph.github.io/awesome-verify/"
-categories: ["开源", "AI Native", "Agent","Verify"]
+categories: ["开源", "AI Native", "Agent","verify"]
 draft: false
 ---
 
